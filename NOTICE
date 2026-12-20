@@ -1,0 +1,69 @@
+Weak Sobolev foundations
+=======================
+
+NeumannProduct/WeakNeumann.lean is reproduced from:
+https://github.com/QuanyuTang/planar-neumann-dirichlet-comparison-palomar
+Revision: 097db4d249e46d6dfff0b1c552243265660282be
+Original file: NeumannProduct/WeakNeumann.lean
+License: Apache License, Version 2.0
+
+NeumannProduct/Geometry.lean is adapted from the same repository and
+revision. It retains only the Euclidean-space carrier, with all other
+geometry removed. The original source imports and namespace are retained
+for the Sobolev file.
+
+Original mathematical manuscript for the present project:
+Quanyu Tang and Zuoqin Wang.
+Lean translation of the original informal proof: Codex.
+
+Fourier integral identification
+===============================
+
+HighDimensionalNeumannPolya/FourierIdentification.lean adapts the
+classical-integral identification from:
+https://github.com/QuanyuTang/planar-neumann-dirichlet-comparison-palomar
+Revision: 097db4d249e46d6dfff0b1c552243265660282be
+Original file: PlanarEigenvalueComparison/Fourier.lean
+License: Apache License, Version 2.0
+
+Modifications: arbitrary Euclidean dimension; add the inverse Fourier
+identification; use whole-space complex L2; omit planar boundary and
+eigenspace results.
+
+Lipschitz domains and discrete spectrum
+=======================================
+
+NeumannProduct/{LipschitzGeometry,LipschitzCover,TranslationEstimate,
+Mollifier,Rellich,WeakConstancy,L2Dimension,Similarity,BallDomain}.lean
+reuse the corresponding files of the planar comparison repository
+identified above (LipschitzGeometry comes from Geometry). They are
+adapted to this project's imports, dimensions and Lean release.
+HighDimensionalNeumannPolya/LipschitzRellich.lean adapts the complex
+embedding, constancy and dimension arguments from that repository's
+PlanarEigenvalueComparison/{Rellich,SpectralCompleteness}.lean,
+now using the complex Sobolev graph on arbitrary Euclidean open sets.
+
+Those NeumannProduct files originate in the work of Quanyu Tang and
+Zuoqin Wang on Neumann eigenvalue products, Apache-2.0:
+https://github.com/QuanyuTang/neumann-eigenvalue-product-formalization/tree/366c832137b28b3add0953fecc70b43bc7acf0e1
+The inward-shift cover, mollifier estimates, compact embedding and
+zero-gradient argument adapt their planar Neumann Pólya formalization.
+
+HighDimensionalNeumannPolya/{OrderedCompactSpectrum,ComplexNeumannOperator}.lean
+adapt the generic spectral construction and partial-operator representation
+from RequestProject/{NeumannSpectral,NeumannOperator}.lean in
+https://github.com/QuanyuTang/polya-neumann-simply-connected-formalization-Palomar-version-v2
+Revision: 9cc94306a4d35e1cfaca22ae4cd6aab36198fb2a
+The proofs now use Mathlib's Fredholm theorem and this project's
+complex Sobolev space in arbitrary dimension.
+
+All these files retain the Apache-2.0 license.
+
+Change of variables
+===================
+
+HighDimensionalNeumannPolya/SimilarityValues.lean adapts
+PlanarEigenvalueComparison/SimilarityValues.lean at the planar comparison
+revision above. The L² change of variables and test-function transport
+now work in dimension d, with Jacobian scale^d. The source file credits
+NeumannProduct.SimilarityWeak (Apache-2.0).

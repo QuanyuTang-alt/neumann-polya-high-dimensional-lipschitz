@@ -1,0 +1,143 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit and compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the proof closure and independent statements
+        run: python3 scripts/check_repository.py
+
+      - name: Fetch pinned Palomar validators and sandbox installer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+          path: .lake/palomar-policy
+          persist-credentials: false
+
+      - name: Prepare the disposable Linux runner
+        run: |
+          set -euo pipefail
+          # The proof build writes large module setup files. Make room on
+          # GitHub's ephemeral image only, without touching the tool cache.
+          if [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]; then
+            if (( $(df -Pk . | awk 'END {print $4}') < 25165824 )); then
+              sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc
+            fi
+          fi
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y -qq --no-install-recommends \
+            python3-yaml meson ninja-build libcap-dev pkg-config zstd
+          sandbox=$(.lake/palomar-policy/scripts/install_bwrap.sh "$RUNNER_TEMP/bwrap-bin")
+          "$sandbox" --unshare-all --ro-bind / / -- /bin/true
+          echo "COMPARATOR_BWRAP=$sandbox" >> "$GITHUB_ENV"
+          df -h .
+          free -h
+
+      - name: Validate the metadata, pins and Lean sources locally
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path(".lake/palomar-policy").resolve()))
+          from scripts import verify_submission as v
+          from scripts.source_requirements import inspect_lean_sources
+          from scripts.submission_contract import load_formalization_metadata
+
+          root = Path.cwd()
+          print(v.supported_toolchain((root / "lean-toolchain").read_text().strip()))
+          print(v.repository_license_file(root))
+          print("Git dependencies:", len(v.manifest_packages(root)))
+          print(v.load_comparator_config(root / "comparator.json"))
+          print(load_formalization_metadata(root / "formalization.yaml")["project"]["name"])
+          summary, issues = inspect_lean_sources(root)
+          print(summary)
+          if issues:
+              raise SystemExit(issues)
+          PY
+
+      - name: Install elan and the independent checker
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+          # Palomar's checker-revisions.json pins this con-ron for Lean v4.36.0.
+          curl -fsSL --retry 4 -o checker.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst
+          echo "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6  checker.tar.zst" | sha256sum -c -
+          tar --zstd -xf checker.tar.zst --strip-components=2 lean-4.37.0-rc2-linux/bin/con-ron
+          echo "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  con-ron" | sha256sum -c -
+          rm checker.tar.zst
+
+      - name: Fetch the transitive Mathlib cache for imported modules
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
+          mapfile -t roots < <(git grep -hE '^(public )?import Mathlib[.]' -- '*.lean' | awk '{print $NF}' | sort -u)
+          (( ${#roots[@]} > 0 ))
+          lake exe cache get "${roots[@]}"
+          cmp lean-toolchain .lake/packages/mathlib/lean-toolchain
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+          find "$MATHLIB_CACHE_DIR" -type f -name '*.ltar' -delete
+          df -h .
+
+      - name: Build every proof and the statement module
+        run: |
+          lake build
+          lake build Challenge
+
+      - name: Print axiom dependencies and audit all proof modules
+        run: |
+          lake env lean -DautoImplicit=false verification/Audit.lean
+          python3 scripts/audit.py
+
+      - name: Compare both statements and the spectral conventions in a sandbox
+        run: |
+          set -euo pipefail
+          # Use the same export for both kernels. Only this temporary copy
+          # selects an external kernel. The submission config stays unchanged.
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          config = json.loads(Path("comparator.json").read_text())
+          config["external_kernels"] = {
+              "con-ron": [str(temp / "con-ron"), "--verified", "--jobs=2"]
+          }
+          (temp / "kernels.json").write_text(json.dumps(config))
+          PY
+          /usr/bin/time -v lake comparator --config "$RUNNER_TEMP/kernels.json"
+          git diff --exit-code

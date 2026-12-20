@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Neumann Pólya inequality on Lipschitz domains in sufficiently high dimensions"
+  description: >-
+    For every sufficiently large dimension, one threshold works for all bounded,
+    nonempty, connected Lipschitz domains in Euclidean space and all positive
+    indices. Each Neumann eigenvalue is strictly below its Weyl prediction,
+    with indexing from zero and multiplicities included. A quantitative
+    statement gives more. For each fixed 0 < c < 1 and all sufficiently large
+    dimensions depending only on c, the number of eigenvalues strictly below
+    any E > 0 is at least (1 + c α_E) W(E) > W(E). Here W is the Weyl term
+    and α_E is the fraction of free heat lost from the domain at time d/(8E).
+    The formalization also identifies the finite min–max levels with the
+    spectrum of the weak Neumann problem. The dimension bounds are existential.
+  authors: ["Quanyu Tang", "Zuoqin Wang"]
+  responsible_maintainers: ["Quanyu Tang"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: ["35P15", "35P20", "35J05"]
+
+sources:
+  - title: "The Neumann Pólya inequality on Lipschitz domains in sufficiently high dimensions"
+    authors: ["Quanyu Tang", "Zuoqin Wang"]
+    type: paper
+    relationship: formalizes
+    location: "Revised manuscript, Section 1, Theorems 1.1 (sharp:indices) and 1.2 (sharp:goal)"
+    id: "SHA-256:8ab16d10e3fc6b14ec53cff990822de52639235c1a6c7b6d7a44100bdaec5e7a"
+    note: >-
+      The private source supplied for formalization contains the original
+      informal proof. The digest identifies the precise revised source file.
+      No public identifier was supplied. The manuscript is excluded from this
+      repository and cannot be independently retrieved from this citation.
+      The attribution is the one provided with the formalization request.
+      The statement, conventions and proof outline are given in the README.
+  - title: "On the Eigenvalues of Vibrating Membranes"
+    authors: ["G. Pólya"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/plms/s3-11.1.419"
+    location: "Proceedings of the London Mathematical Society 11 (1961), 419–433"
+    note: "Background for the comparison with the Weyl term."
+  - title: "Upper bounds for the Neumann eigenvalues on a bounded domain in Euclidean space"
+    authors: ["P. Kröger"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1016/0022-1236(92)90052-K"
+    location: "Journal of Functional Analysis 106 (1992), 353–357"
+    note: "Earlier universal Neumann bounds, cited for context."
+  - title: "Pólya's conjecture for higher-dimensional Neumann balls"
+    authors: ["Nikolay Filonov", "Michael Levitin", "Iosif Polterovich", "David A. Sher"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2607.29305v2"
+    note: "Comparison with the case of balls in dimensions three and higher."
+  - title: "Spectral Theory of Partial Differential Equations"
+    authors: ["R. S. Laugesen"]
+    type: other
+    relationship: background
+    id: "https://publish.illinois.edu/rlaugesen/files/2023/07/595Lectures.pdf"
+    location: "University of Illinois lecture notes, Chapter 5 and Appendix B"
+    note: >-
+      Spectral and compactness background cited in Section 1. The project
+      supplies Lean proofs of the required compactness and spectral facts.
+
+related_formalizations:
+  - id: "https://github.com/QuanyuTang/planar-neumann-dirichlet-comparison-palomar/tree/097db4d249e46d6dfff0b1c552243265660282be"
+    relationship: adapts
+    note: >-
+      Reuses real weak derivatives and adapts the Sobolev compactness,
+      Lipschitz geometry and Fourier analysis to this development. See NOTICE.
+  - id: "https://github.com/QuanyuTang/polya-neumann-simply-connected-formalization-Palomar-version-v2/tree/9cc94306a4d35e1cfaca22ae4cd6aab36198fb2a"
+    relationship: adapts
+    note: >-
+      Adapts the shifted operator and ordered compact spectral construction to
+      arbitrary dimension. The planar result requires simple connectivity.
+      No such hypothesis occurs here. This repository also informed the
+      presentation of the Challenge and Solution.
+  - id: "https://github.com/QuanyuTang/neumann-eigenvalue-product-formalization/tree/366c832137b28b3add0953fecc70b43bc7acf0e1"
+    relationship: builds-on
+    note: >-
+      Earlier source of the geometric and Sobolev modules brought in through
+      the planar comparison development. Exact files are credited in NOTICE.
+  - id: "Private preliminary Lean development of the high-dimensional Neumann Pólya inequality, 2026-12-18"
+    relationship: builds-on
+    note: >-
+      The supplied partial project contained substantial analytic infrastructure
+      and conditional reductions. Codex continued it, constructed the spectral
+      interpretation for the revised domain class, completed the comparison
+      and small-tail arguments, and proved both revised theorems.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (GPT-6)"]
+      framework: "Codex, Lean 4.36.0, Mathlib v4.36.0"
+      tool_setup: >-
+        Codex worked from the authors' original informal proof and the
+        existing partial Lean project. It wrote and checked the Lean proofs,
+        prepared the independent statement file and its proof counterpart,
+        and set up the build, axiom audit and Comparator checks.
+      prompting_notes: >-
+        The target was the revised Section 1 with no extra spectral or
+        asymptotic hypotheses. The requested checks included the full build,
+        both theorem types and their transitive axiom dependencies.
+  notes: >-
+    Quanyu Tang and Zuoqin Wang are the mathematical authors. Codex carried
+    out the formalization on the supplied foundations. The tools and history
+    of earlier contributions are attributed where known in NOTICE and the
+    linked prior projects. No separate human certification is claimed.
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.2 for bounded nonempty connected Lipschitz domains
+    with no further geometric hypotheses. The companion spectrum theorem
+    verifies the H¹ graph, finite min–max levels, zero mode, order,
+    divergence, finite strict sublevels and multiplicity by eigenspace bases.
+    This submission unit contains the substantive proofs. It does not give
+    numerical dimension thresholds or settle the other dimensions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NeumannPolya.sharpIndices
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NeumannPolya.sharpGoal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NeumannPolya.spectrum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    No known difference in the two mathematical claims. The Challenge uses
+    the complex weak H¹ min–max formula. The Solution identifies it with
+    the compact resolvent construction and the operator eigenvalues counted
+    with multiplicity. The free heat pairing is written in Mathlib's Fourier
+    convention. The proof adapts parts of the argument using finite weighted
+    quadrature, two diagonal reference operators and a piecewise commutator
+    approximation. Only the stated results and their mathematical dependencies
+    are in scope. Several intermediate arguments differ from the manuscript.
+    The three deliberate theorem holes in Challenge.lean are excluded from
+    the proof counts above. No proof imports the Challenge.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Codex checked the statements against the revised Section 1 and ran Lean
+    and axiom checks. The same agent wrote and checked the proof. No
+    independent human review, proof of priority or Palomar decision is
+    represented. Novelty has not been established.
+
+alignment:
+  namespace: NeumannPolya
+  statements:
+    - source: "Theorem 1.1, sharp:indices, equation sharp:eig"
+      lean: NeumannPolya.sharpIndices
+      module: Solution
+      status: proved
+      note: "Uniform in Ω and j ≥ 1, deduced from the strict count at c = 1/2."
+    - source: "Theorem 1.2, sharp:goal, equation sharp:count"
+      lean: NeumannPolya.sharpGoal
+      module: Solution
+      status: proved
+      note: "The threshold follows c and precedes d, Ω and E. Both comparisons are included."
+    - source: "Section 1, the weak Neumann form and the ordered spectral convention"
+      lean: NeumannPolya.spectrum
+      module: Solution
+      status: proved
+      note: "Every nonnegative eigenspace has a basis indexed by the occurrences of its eigenvalue."
