@@ -13,53 +13,66 @@ Section 1 of the revised manuscript for the two statements below.
 
 ## Results
 
-Let $\Omega\subset\mathbb R^d$ be a bounded, nonempty, connected open set
-whose boundary is locally a Lipschitz graph in rigid coordinates, with the
-domain on the epigraph side. Write $V=|\Omega|$ and $\omega_d=|B(0,1)|$.
-The Neumann Laplacian corresponds to the form $\int_\Omega|\nabla u|^2$
-on $H^1(\Omega)$. List its eigenvalues **with multiplicity**, starting at
-$0=\mu_0<\mu_1\le\mu_2\le\cdots$.
+Let $`\Omega\subset\mathbb{R}^d`$ be a bounded, nonempty, connected open set.
+At every boundary point, in suitable rigid coordinates, the domain
+locally coincides with the region above a Lipschitz graph. Write $`V=|\Omega|`$ for
+its volume and $`\omega_d=|B(0,1)|`$ for the volume of the unit ball.
+
+The Neumann Laplacian is associated with the quadratic form
+$`\int_\Omega |\nabla u|^2`$ on $`H^1(\Omega)`$. We list its eigenvalues
+**with multiplicity**, starting at index zero.
+
+```math
+0=\mu_0(\Omega) \lt \mu_1(\Omega) \le \mu_2(\Omega) \le \cdots
+```
 
 ### Theorem 1.1 · Strict Neumann Pólya inequality
 
-There is a single integer $d_*\ge 2$ such that for every $d\ge d_*$, every
-such domain and every integer $j\ge 1$,
+There is an integer $`d_{\ast}\ge 2`$ such that for every $`d\ge d_{\ast}`$,
+every such domain and every integer $`j\ge 1`$,
 
-$$
-\mu_j(\Omega)<4\pi^2\left(\frac{j}{\omega_d V}\right)^{2/d}.
-$$
+```math
+\mu_j(\Omega) \lt 4\pi^2 \left(\frac{j}{\omega_d V}\right)^{2/d}.
+```
 
 The same threshold works for all volumes, all Lipschitz chart constants
 and all positive indices.
 
 ### Theorem 1.2 · Quantitative strict count
 
-Put $\chi=\mathbf 1_\Omega$ and let heat evolve on **all of** $\mathbb R^d$.
-At energy $E>0$ define
+For $`E\gt 0`$, the counting function excludes every eigenvalue equal to $E$.
 
-$$
-N_N(E)=\#\{j\ge 0:\mu_j<E\},\qquad
-W(E)=\frac{\omega_d V}{(2\pi)^d}E^{d/2},
-$$
+```math
+N_N(E) = \#\{j \ge 0 : \mu_j(\Omega) \lt E\}.
+```
 
-$$
-\alpha_E=1-\frac{\langle\chi,e^{(d/(8E))\Delta}\chi\rangle_{L^2(\mathbb R^d)}}{V}.
-$$
+The Weyl term is
 
-For each $0<c<1$ there is an integer $d_0(c)\ge 2$ such that for all
-$d\ge d_0(c)$, all such domains and every $E>0$,
+```math
+W(E)=\frac{\omega_d V}{(2\pi)^d}\,E^{d/2}.
+```
 
-$$
-N_N(E)\ge (1+c\alpha_E)W(E)>W(E).
-$$
+Let $`\chi=\mathbf{1}_{\Omega}`$. At time $t=d/(8E)$, the fraction of
+heat lost from the domain under the **whole-space** heat flow is
 
-The count excludes every eigenvalue equal to $E$. The heat loss satisfies
-$0<\alpha_E<1$, with no uniform lower bound assumed. All fractional powers
-and the heat time use real division, including in odd dimensions.
+```math
+\alpha_E = 1 - \frac{\langle \chi, e^{t\Delta}\chi\rangle_{L^2(\mathbb{R}^d)}}{V}.
+```
+
+For each $`0\lt c\lt 1`$ there is an integer $`d_0(c)\ge 2`$ such that for
+every $`d\ge d_0(c)`$, every such domain and every $`E\gt 0`$,
+
+```math
+N_N(E) \ge (1+c\alpha_E)\,W(E) \gt W(E).
+```
+
+The heat loss satisfies $`0\lt\alpha_E\lt 1`$, with no uniform lower bound
+assumed. All fractional powers and the heat time use real division,
+including in odd dimensions.
 
 To get Theorem 1.1, take $c=1/2$ and substitute the proposed upper bound
-$E_j$ for $E$. Then $W(E_j)=j$ and $N_N(E_j)>j$. With zero-based indexing,
-this places $\mu_j$ strictly below $E_j$, even for repeated eigenvalues.
+$`E_j`$ for $E$. Then $`W(E_j)=j`$ and $`N_N(E_j)\gt j`$. With zero-based indexing,
+this places $`\mu_j`$ strictly below $`E_j`$, even for repeated eigenvalues.
 
 ## What is checked
 
@@ -75,16 +88,16 @@ min–max formula on subspaces of dimension $j+1$. The companion spectrum
 theorem proves that this graph consists exactly of weak-gradient pairs,
 the min–max levels are finite, zero occurs once, the sequence is ordered
 and tends to infinity, and every strict sublevel is finite. For every
-$s\ge0$, the indices at $s$ label an orthonormal basis of the weak
+$`s\ge0`$, the indices at $s$ label an orthonormal basis of the weak
 eigenspace. Thus conversion of a level to a real number and use of a
 finite cardinality in the count are justified. As an endpoint check,
-`Bridge.count_at_first_positive` proves $N_N(\mu_1)=1$ even when
-$\mu_1$ has multiplicity greater than one. The [operator construction](HighDimensionalNeumannPolya/ComplexNeumannOperator.lean)
+`Bridge.count_at_first_positive` proves $`N_N(\mu_1)=1`$ even when
+$`\mu_1`$ has multiplicity greater than one. The [operator construction](HighDimensionalNeumannPolya/ComplexNeumannOperator.lean)
 distinguishes the operator domain from its form domain.
 
 The heat expression in the Challenge uses Plancherel. Mathlib’s Fourier
-phase is $-2\pi i x\cdot\xi$, so the multiplier is
-$\exp(-4\pi^2 t|\xi|^2)$ at $t=d/(8E)$. The
+phase is $`-2\pi i x\cdot\xi`$, so the multiplier is
+$`\exp(-4\pi^2 t|\xi|^2)`$ at $t=d/(8E)$. The
 [heat pairing](HighDimensionalNeumannPolya/HeatContent.lean) is proved
 equal to the real part of the whole-space inner product.
 `Bridge.alpha_inner`, `Bridge.alpha_bounds` and `Bridge.W_gamma` make
@@ -101,8 +114,8 @@ bounds or smooth boundary.
 
 1. The compact resolvent identifies the strict count with the positive
    index of the shifted form. Dilation reduces the energy to $p=d/2$.
-   At that energy set $B=W(p)\alpha_p$. A counterexample in arbitrarily
-   high dimensions gives a sequence with $(N_N(p)-W(p))/B<c$.
+   At that energy set $`B=W(p)\alpha_p`$. A counterexample in arbitrarily
+   high dimensions gives a sequence with $`(N_N(p)-W(p))/B\lt c`$.
 2. A quadratic trial identity, angular decomposition and spectral
    averaging control a smooth relative trace. The proof uses finite
    weighted quadrature, compares coupled rows against diagonal references
@@ -112,7 +125,7 @@ bounds or smooth boundary.
    of small eigenvalues. Retaining $B$ in the errors is essential when
    the heat loss tends to zero.
 4. On the putative counterexample sequence, lower and upper estimates for
-   the same truncated moment imply $2\le 2c$. This contradicts $c<1$.
+   the same truncated moment imply $`2\le 2c`$. This contradicts $`c\lt 1`$.
    The [proof guide](PROOF_GUIDE.md) links these steps to the Lean declarations
    and explains changes to the informal argument.
 
