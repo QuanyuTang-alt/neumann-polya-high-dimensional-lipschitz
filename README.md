@@ -3,8 +3,7 @@
 **Paper authors — Quanyu Tang and Zuoqin Wang**
 
 Codex carried out the Lean 4 formalization based on the authors’ original
-informal proof. It continued an earlier partial Lean development and used
-Section 1 of the revised manuscript for the two statements below.
+informal proof.
 
 [Main proofs](HighDimensionalNeumannPolya/MainTheorems.lean) ·
 [Independent statements](Challenge.lean) · [Solution](Solution.lean) ·
