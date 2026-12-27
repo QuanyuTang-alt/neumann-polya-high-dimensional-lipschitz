@@ -14,7 +14,7 @@ project:
     and α_E is the fraction of free heat lost from the domain at time d/(8E).
     The formalization also identifies the finite min–max levels with the
     spectrum of the weak Neumann problem. The dimension bounds are existential.
-  authors: ["Quanyu Tang", "Zuoqin Wang"]
+  authors: ["Xiang He", "Quanyu Tang", "Zuoqin Wang"]
   responsible_maintainers: ["Quanyu Tang"]
   license: Apache-2.0
 
@@ -24,7 +24,7 @@ classification:
 
 sources:
   - title: "The Neumann Pólya inequality on Lipschitz domains in sufficiently high dimensions"
-    authors: ["Quanyu Tang", "Zuoqin Wang"]
+    authors: ["Xiang He", "Quanyu Tang", "Zuoqin Wang"]
     type: paper
     relationship: formalizes
     location: "Revised manuscript, Section 1, Theorems 1.1 (sharp:indices) and 1.2 (sharp:goal)"
@@ -34,7 +34,7 @@ sources:
       informal proof. The digest identifies the precise revised source file.
       No public identifier was supplied. The manuscript is excluded from this
       repository and cannot be independently retrieved from this citation.
-      The attribution is the one provided with the formalization request.
+      The author list follows the attribution supplied for this project.
       The statement, conventions and proof outline are given in the README.
   - title: "On the Eigenvalues of Vibrating Membranes"
     authors: ["G. Pólya"]
@@ -107,10 +107,11 @@ automation:
         asymptotic hypotheses. The requested checks included the full build,
         both theorem types and their transitive axiom dependencies.
   notes: >-
-    Quanyu Tang and Zuoqin Wang are the mathematical authors. Codex carried
-    out the formalization on the supplied foundations. The tools and history
-    of earlier contributions are attributed where known in NOTICE and the
-    linked prior projects. No separate human certification is claimed.
+    Xiang He, Quanyu Tang, and Zuoqin Wang are the mathematical authors.
+    Codex carried out the formalization on the supplied foundations.
+    The tools and history of earlier contributions are attributed where
+    known in NOTICE and the linked prior projects. No separate human
+    certification is claimed.
 
 status:
   scope: >-

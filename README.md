@@ -1,6 +1,6 @@
 # The Neumann Pólya inequality on Lipschitz domains in sufficiently high dimensions
 
-**Paper authors — Quanyu Tang and Zuoqin Wang**
+**Paper authors — Xiang He, Quanyu Tang, and Zuoqin Wang**
 
 Codex carried out the Lean 4 formalization based on the authors’ original
 informal proof.

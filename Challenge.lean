@@ -12,8 +12,8 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 /-!
 # The Neumann Pólya inequality on Lipschitz domains in sufficiently high dimensions
 
-Theorems 1.1 and 1.2 of Quanyu Tang and Zuoqin Wang, with a companion
-statement identifying the min–max levels with the weak Neumann spectrum.
+Theorems 1.1 and 1.2 of Xiang He, Quanyu Tang, and Zuoqin Wang, with a
+companion statement identifying the min–max levels with the weak Neumann spectrum.
 This is the Mathlib-only statement file for Comparator. The proofs are
 in `Solution.lean`, independently of this file.
 

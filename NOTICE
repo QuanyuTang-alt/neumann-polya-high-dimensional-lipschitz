@@ -13,7 +13,7 @@ geometry removed. The original source imports and namespace are retained
 for the Sobolev file.
 
 Original mathematical manuscript for the present project:
-Quanyu Tang and Zuoqin Wang.
+Xiang He, Quanyu Tang, and Zuoqin Wang.
 Lean translation of the original informal proof: Codex.
 
 Fourier integral identification
